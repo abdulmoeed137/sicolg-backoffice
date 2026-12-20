@@ -30,57 +30,34 @@
     ['Cameras', 704, 'Surveillance'], ['Racks & Enclosures', 699, 'Network']
   ];
 
-  // Real products from the sicolg.co.uk homepage (price ex VAT, stock), with sample cost.
-  const realProducts = [
-    ['KIOXIA 2.5" 1.92TB SAS SSD', 'KIOXIA', 'Server & PC Parts', 'KPM7XRUG1T92', 7336.35, 4],
-    ['Cambium Networks cnMatrix EX3030RM-P', 'Cambium Networks', 'Network', 'MXEX3030RMPA00', 3469.99, 6],
-    ['AVer PTC500S PTZ Pro Track Camera', 'AVer', 'ProAV', '61S5000000AK', 3221.33, 2],
-    ['AVer PTZ330UV2B 4Kp60 30X Zoom', 'AVer', 'ProAV', '61S3320000A4', 1977.78, 3],
-    ['Google Pixel 10 Pro XL', 'Google', 'Consumer Elec.', 'GA10021-GB', 1488.36, 11],
-    ['Lenovo ThinkVision P49W-30 LED', 'Lenovo', 'ProAV', '63DBRAT6UK', 1309.00, 5],
-    ['Yealink MSFT-VC Accessories UVC86', 'Yealink', 'ProAV', 'UVC86-B', 1268.54, 9],
-    ['Planet IP30 Industrial Switch', 'Planet', 'Network', 'IGS-4215-4P4T2S', 332.63, 25],
-    ['C-Pen ReaderPen (class pack)', 'C-Pen', 'Consumer Elec.', 'CPEN-RP2-10', 266.00, 14],
-    ['Lanview 19" 16U Wall Mount Rack', 'Lanview', 'Network', 'RWP16U56BL', 237.89, 19],
-    ['Ubiquiti UI Care 5-year Warranty', 'Ubiquiti', 'Network', 'UICARE-UXG-MAX-EU-D', 220.31, 1],
-    ['Neomounts D775 White Monitor Arm', 'Neomounts', 'ProAV', 'NM-D775WHITEPLUS', 146.25, 1],
-    ['Yealink Rugged DECT Handset', 'Yealink', 'Consumer Elec.', 'W59R', 141.28, 30],
-    ['Vivolink USB-A to USB-C 7.5m', 'Vivolink', 'Cables', 'PROUSBCAMM7.5A', 130.94, 2],
-    ['Cisco Meraki Rackmount Kit', 'Cisco Meraki', 'Network', 'RM-CI-T24', 112.48, 25],
-    ['Vivolink PRO HDMI Metal Head 12.5m', 'Vivolink', 'Cables', 'PROHDMIHDM12.5', 72.40, 75],
-    ['CoreParts Projector Lamp (Mitsubishi)', 'CoreParts', 'ProAV', 'ML10818', 71.52, 1],
-    ['MikroTik hAP be Lite', 'MikroTik', 'Network', 'A42G-HBEP', 70.83, 4],
-    ['Brady Label Cartridge', 'Brady', 'POS & Auto-ID', 'M4-49-417', 66.07, 7],
-    ['Dell 240W AC Adapter', 'Dell', 'Server & PC Parts', 'PHF5J', 65.12, 500],
-    ['Ubiquiti OS2 Single-mode Fiber 0.5m', 'Ubiquiti', 'Network', 'UACC-OFC-SA-MPMP-0.5M', 57.84, 47],
-    ['Lenovo 135W Adapter', 'Lenovo', 'Server & PC Parts', '5A10W86326', 50.84, 91],
-    ['HP 705 Rechargeable Multi Pen', 'HP', 'ProAV', '93Z28AA', 48.79, 14],
-    ['Yealink UH42 Mono USB Headset', 'Yealink', 'ProAV', '1308240', 38.08, 20],
-    ['HP 65W AC Adapter', 'HP', 'Server & PC Parts', 'L24008-001', 35.37, 26],
-    ['CoreParts Power Adapter for HP', 'CoreParts', 'Server & PC Parts', 'MBXHP-AC0040', 30.11, 500],
-    ['Sandberg Wireless Travel Headset', 'Sandberg', 'Consumer Elec.', '126-53', 29.43, 163],
-    ['Vivolink Keystone USB3.0 Black', 'Vivolink', 'Cables', 'PROKEYUSB3AFM3B', 28.87, 50],
-    ['Lanview HP JD118B-compatible SFP', 'Lanview', 'Network', 'MO-SFP2192H', 25.41, 142],
-    ['CoreParts Power Adapter for Medion', 'CoreParts', 'Server & PC Parts', 'MBA2110', 25.21, 200],
-    ['Vivolink XLR F-M 10m', 'Vivolink', 'Cables', 'PROAUDXLRMF10', 17.90, 150],
-    ['Ubiquiti 1G SFP to RJ45 Module', 'Ubiquiti', 'Network', 'UACC-CM-RJ45-1G', 17.48, 145],
-    ['CoreParts Universal Tablet Holder', 'CoreParts', 'Consumer Elec.', 'MSPP1955', 16.01, 128],
-    ['eSTUFF iPhone 16 Screen Protector', 'eSTUFF', 'Consumer Elec.', 'ES530421', 15.60, 250],
-    ['eSTUFF iPhone 15 Case', 'eSTUFF', 'Consumer Elec.', 'ES67120026', 15.34, 40],
-    ['HPE 8Gb FC SFP (refurb)', 'Hewlett Packard Enterprise', 'Server & PC Parts', '670504-001-RFB', 11.33, 12]
-  ];
-  const suppliers = ['EET Europarts', 'Supplier B', 'Own warehouse'];
-  const products = realProducts.map((p, i) => {
-    const margin = +(8 + rnd() * 20).toFixed(1) - (i % 9 === 4 ? 4 : 0);
-    const cost = +(p[4] / (1 + margin / 100)).toFixed(2);
+  // Real products from the sicolg.co.uk catalogue feed (products.json, built 2026-12-09): MPN, brand, name as listed, dept, leaf category, price ex VAT, stock, remote stock, EAN, image. Cost is sample.
+  const realRows = [["CCR2216-1G-12XS-2XQ", "MikroTik", "Cloud Core Router", 1, "Wired Routers", 2254.48, 3, 34, "4752224000026", "Img_28591057.jpg"], ["AL5SCSC15I/5I", "LOGON PROFESSIONAL", "Fiber Patch Cable 50/125 -", 1, "Fibre Optic Cables", 25.67, 1, 0, "5420016860880", "Img_31929663.jpg"], ["J9778A-RFB", "Hewlett Packard Enterprise", "Procurve 2530-48-PoE+ Switch", 1, "Network Switches", 114.86, 2, 0, "5706998578594", "Img_32543061.jpg"], ["RAB400BL", "Lanview", "1U 19\" SNAP LOCKING, VENTED", 1, "Rack Accessories", 12.08, 5, 0, "5420016840226", "Img_31933554.jpg"], ["FRU00HM665", "Lenovo", "65W USB-C AC adapter for", 2, "Notebook Accessories", 31.8, 0, 116, "5711783901167", "Img_32628293.jpg"], ["463958-001-RFB", "HP", "SPS-AC ADAPTER,65W,3P/RC", 2, "Notebook Accessories", 29.42, 0, 45, "5712505366431", "Img_9057546.jpg"], ["5A11J75646", "Lenovo", "65W AC adapter with", 2, "Notebook Accessories", 30.61, 188, 0, "5715063713259", "Img_38722175.jpg"], ["ES67120020-BULK", "eSTUFF", "INFINITE (GRS) RIGA iPhone SE", 2, "Smart Phones & Accessories", 14.71, 45, 0, "5715063115886", "Img_33581076.jpg"], ["RE67BL004229", "dbramante1928", "Bulk Nuuk iPhone 15 Plus,", 2, "Smart Phones & Accessories", 13.45, 5, 0, "5711428042293", "Img_32539015.jpg"], ["PM45A10000000300", "Brady", "PM45A, Full Touch Display,", 3, "Label Printers", 1764.83, 5, 0, "5704174892243", "Img_28082065.jpg"], ["RAM-HOL-TAB19-CUPSU", "RAM Mounts", "UNPKD RAM TAB-TITE CUPS", 3, "Mounting Kits", 14.96, 0, 36, "793442944024", "Img_9267448.jpg"], ["RAM-D-246HU", "RAM Mounts", "UNPKD VESA BRACKET W/ 1Inch", 3, "Mounting Kits", 113.74, 0, 3, "793442224638", "Img_24884981.jpg"], ["SPV1101-FX-02", "Ergonomic Solutions", "New VESA 75/100 Pole Mount -", 3, "POS System Accessories", 72.59, 5, 0, "5704174471318", "SPV1101-FX.jpg"], ["RAM-234-S2U", "RAM Mounts", "RAM LAPTOP SCREEN SUPPORT", 3, "General", 16.21, 0, 1, "793442910944", "Img_24880548.jpg"], ["855408", "Brodit", "Proclip - Center mount", 3, "Holders", 21.42, 0, 2, "7320288554082", "85540842140.jpg"], ["83Z45AA#ABU", "HP", "Studio X30 All-In-One Video", 4, "Meeting Room Cameras", 515.27, 9, 9, "197497448719", "Img_33536970.jpg"], ["PROHDMIHD12.5", "Vivolink", "Pro HDMI Cable 12.5m Ultra", 4, "HDMI", 57.55, 75, 0, "5711783406297", "Img_26410866.jpg"], ["4X81U29637", "Lenovo", "Stylus Pen 13.5 G Black", 4, "Projector Accessories", 29.75, 0, 51, "195892134015", "Img_37718662.jpg"], ["AUDIOPACK-IC2", "Vivolink", "Audiopack Subwoofer + 2 x Pro", 4, "Speakers", 207.44, 32, 0, "5715328213456", "Img_37514731.jpg"], ["77P35AA", "HP", "Sync 40 Microsoft Teams", 4, "Meeting Room Speakerphones", 129.71, 3, 311, "197029590473", "Img_33405336.jpg"], ["75WM6FE", "Hisense", "75\" GoBoard PRO Touch, Camera", 4, "General", 1007.93, 1, 0, "6973172947463", "Img_37881136.jpg"], ["R8N86A#ABB-RFB", "Hewlett Packard Enterprise", "Aruba 6000 48G 4SFP Managed", 5, "Wired Network", 575.96, 1, 1, "5715328061231", "Img_28049942.jpg"], ["03183-001", "Axis", "P1487-LE", 5, "IP Cameras", 892.5, 82, 0, "7331021090330", "Img_37242487.jpg"], ["5700-371", "Axis", "SPR CONN PUSH PULL PLUG IDC-8", 5, "Installation Accessories", 48.79, 27, 0, "7331021029866", "Img_35911012.jpg"], ["02898-001", "Axis", "P3748-PLVE", 5, "IP Cameras", 2362.15, 8, 0, "7331021086142", "Img_35912941.jpg"], ["UACC-G5-DOME-ULTRA-FM-W", "Ubiquiti", "Flush mount accessory for", 5, "Accessories", 32.07, 152, 0, "810084694411", "Img_34600843.jpg"], ["01211-001", "Axis", "T90D20 POE IR-LED", 5, "Accessories", 470.05, 32, 0, "7331021062177", "Img_35911353.jpg"], ["UC0066-5G-USB-C-4IN1", "MicroConnect", "Premium 4-port USB hub 2x", 6, "Interface Hubs", 16.21, 235, 0, "5715063352151", "Img_36789387.jpg"], ["DANARBC084", "Dell", "Cable Display Port DVI Adaptor", 6, "Video Adapters", 11.9, 14, 0, "5712505743249", "Img_28859511.jpg"], ["P7Z54AA#ABB", "HP", "USB-C to VGA Adapter EU", 6, "Video Adapters", 17.85, 202, 100, "5711783253792", "Img_34250455.jpg"], ["UACC-CRB", "Ubiquiti", "A protective raceway", 6, "Cable Sleeves & Trays", 20.68, 6, 0, "810084691489", "Img_32670683.jpg"], ["MC-DP-HDMI-10004K", "MicroConnect", "4K Displayport 1.4 to HDMI", 6, "Video Adapters", 22.48, 73, 0, "5704174833468", "Img_28482108.jpg"], ["UACC-WP-TH", "Ubiquiti", "Universal Paintable", 6, "Wall Plates & Switch Covers", 12.42, 29, 0, "810177166757", "Img_38299989.jpg"]];
+  const deptShort = ['Server & PC Parts', 'Network', 'Consumer Elec.', 'POS & Auto-ID', 'ProAV', 'Surveillance', 'Cables'];
+  const products = realRows.map((p, i) => {
+    const margin = +(9 + rnd() * 18).toFixed(1) - (i % 11 === 4 ? 5 : 0);
+    const cost = +(p[5] / (1 + margin / 100)).toFixed(2);
+    const stock = p[6], remote = p[7];
     return {
-      id: 1000 + i, name: p[0], brand: p[1], dept: p[2], mpn: p[3], sku: 'SG-' + (204810 + i * 37),
-      ean: '50' + String(Math.floor(rnd() * 1e11)).padStart(11, '0'),
-      price: p[4], cost, margin: +(((p[4] - cost) / p[4]) * 100).toFixed(1), stock: p[5],
-      supplier: p[5] > 100 ? 'EET Europarts' : pick(suppliers), status: i % 13 === 7 ? 'Hidden' : 'Live',
+      id: 1000 + i, name: p[2], brand: p[1], dept: deptShort[p[3]], leaf: p[4], mpn: p[0], sku: 'SG-' + (204810 + i * 37),
+      ean: p[8] || '', img: p[9] ? 'https://product-images.eetgroup.com/images/1400px_jpg/' + p[9] : '',
+      price: p[5], cost, margin: +(((p[5] - cost) / p[5]) * 100).toFixed(1), stock, remote,
+      supplier: stock > 0 ? 'EET UK stock' : 'EET remote', status: !p[9] ? 'Hidden' : 'Live',
       locked: i % 5 === 0 ? ['name'] : (i % 7 === 0 ? ['price'] : [])
     };
   });
+
+  // Full-catalogue analysis of products.json (190,110 rows), run 20 Dec 2026
+  const real = {
+    built: '2026-12-09', source: 'EET price & product file, 4 Dec 2026', jsonMB: 21.2, jsonBrMB: 7.4, jsonLoadS: 4.4, productPageKB: 634,
+    stock: { local: 43845, remoteOnly: 105038, none: 41227 },
+    deptStock: [[30981, 95496 - 0, 35657], [3448, 2960, 1844], [4529, 1468, 1181], [1115, 2883, 1121], [2203, 911, 391], [1049, 1187, 944], [520, 132, 88]],
+    price: { p10: 13.71, p25: 28.56, med: 72.59, p75: 199.92, p90: 711.62, p99: 6040.44, max: 1439582.27, mean: 736, under1: 526, over10k: 1022, over50k: 324 },
+    bands: [['< £10', 13028], ['£10–25', 29312], ['£25–50', 32949], ['£50–100', 40096], ['£100–250', 33668], ['£250–500', 15862], ['£500–1k', 11060], ['£1k–5k', 11788], ['> £5k', 2347]],
+    deptPrice: [['Surveillance', 222.53, 2339.54], ['ProAV', 105.91, 1554.72], ['Network', 75.59, 1817.75], ['Server & PC Parts', 74.97, 690.2], ['POS & Auto-ID', 50.73, 358.19], ['Consumer Elec.', 36.56, 146.04], ['Cables', 15.53, 74.97]],
+    quality: { noEan: 100218, noImg: 90601, noDims: 143413, noType: 117450, longNames: 56467, maxName: 43, dupMpn: 6397, dupEan: 388, noMpn: 13 },
+    brands: { count: 407, top: [['Lenovo', 40487], ['HP', 24312], ['HPE', 18803], ['Dell', 18271], ['IBM', 9809], ['Acer', 7474], ['OKI', 3488], ['CoreParts', 3387], ['MicroConnect', 3314], ['Fujitsu', 3060], ['Asus', 2521], ['Cisco', 2516]], top10: 132405, under10: 192 },
+    leaves: { count: 388, max: 37136, median: 25, under10: 132 }
+  };
 
   // 30 days of sales (sample)
   const days = [];
@@ -110,8 +87,8 @@
   const statuses = [['Picking', 'warn'], ['Awaiting supplier', 'info'], ['Shipped', 'ok'], ['Credit hold', 'bad'], ['Packed', 'info'], ['Delivered', 'ok']];
   const orders = [];
   for (let i = 0; i < 24; i++) {
-    const c = customers[ri(0, customers.length - 1)];
-    const st = i === 3 ? statuses[3] : statuses[ri(0, 5)];
+    const c = i === 3 ? customers.find((x) => x.type === 'Trade') : customers[ri(0, customers.length - 1)];
+    let st = i === 3 ? statuses[3] : statuses[ri(0, 5)]; if (c.type === 'Retail' && st[0] === 'Credit hold') st = statuses[0];
     orders.push({ id: 'SO-' + (104260 - i), customer: c.name, type: c.type, placed: (i < 9 ? 'Today ' : i < 17 ? 'Yesterday ' : '18 Dec ') + String(ri(8, 17)).padStart(2, '0') + ':' + String(ri(0, 59)).padStart(2, '0'),
       lines: ri(1, 9), total: Math.round((120 + rnd() * 4800) * 100) / 100, payment: c.type === 'Retail' ? 'Card · paid' : (st[0] === 'Credit hold' ? 'On account · hold' : 'On account'), status: st[0], tone: st[1], channel: pick(['Web', 'Web', 'Trade portal', 'Quote', 'API']) });
   }
@@ -139,6 +116,6 @@
     Resolved: [['RMA-5515', 'Planet IP30 Switch', 'Kent IT Solutions Ltd', 'Replacement sent'], ['RMA-5512', 'Vivolink HDMI 12.5m', 'Retail customer', 'Refunded £86.88']]
   };
 
-  window.DATA = { departments, categories, products, days, months, deptMonthly, customers, orders, feeds, quotes, rmas,
-    totals: { products: 190110, categories: 388, departments: 8, inStock: 173380, brandsNamed: 37 } };
+  window.DATA = { real, departments, categories, products, days, months, deptMonthly, customers, orders, feeds, quotes, rmas,
+    totals: { products: 190110, categories: 388, departments: 8, inStock: 43845, brandsNamed: 407 } };
 })();

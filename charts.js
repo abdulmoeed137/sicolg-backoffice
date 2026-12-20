@@ -11,6 +11,7 @@
       el.addEventListener('mouseleave', () => { tipEl().style.opacity = 0; });
     });
   }
+  function divs(m) { const p = Math.pow(10, Math.floor(Math.log10(m))); const l = Math.round(m / p * 10) / 10; return l === 2 || l === 4 || l === 8 ? 4 : 5; }
   function niceMax(v, int) { if (int && v <= 40) return Math.max(4, Math.ceil(v / 4) * 4); const p = Math.pow(10, Math.floor(Math.log10(v))); const n = v / p; return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * p; }
 
   // Area + line with optional bars on secondary axis
@@ -19,7 +20,7 @@
     const n = o.values.length, max = niceMax(Math.max(...o.values) * 1.08);
     const x = (i) => P.l + (i * (W - P.l - P.r)) / (n - 1), y = (v) => P.t + (H - P.t - P.b) * (1 - v / max);
     let s = `<svg class="ch" viewBox="0 0 ${W} ${H}"><defs><linearGradient id="${o.id}g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${o.color || '#2D6CC0'}" stop-opacity=".28"/><stop offset="1" stop-color="${o.color || '#2D6CC0'}" stop-opacity="0"/></linearGradient></defs>`;
-    for (let k = 0; k <= 4; k++) { const v = (max * k) / 4, yy = y(v); s += `<line x1="${P.l}" x2="${W - P.r}" y1="${yy}" y2="${yy}" stroke="#EDF1F6"/><text x="${P.l - 8}" y="${yy + 4}" text-anchor="end">${o.prefix || ''}${fmtK(v)}</text>`; }
+    const K1 = divs(max); for (let k = 0; k <= K1; k++) { const v = (max * k) / K1, yy = y(v); s += `<line x1="${P.l}" x2="${W - P.r}" y1="${yy}" y2="${yy}" stroke="#EDF1F6"/><text x="${P.l - 8}" y="${yy + 4}" text-anchor="end">${o.prefix || ''}${fmtK(v)}</text>`; }
     if (o.bars) {
       const bmax = niceMax(Math.max(...o.bars) * 1.6), bw = Math.max(3, (W - P.l - P.r) / n * 0.5);
       o.bars.forEach((b, i) => { const h = (H - P.t - P.b) * (b / bmax); s += `<rect x="${x(i) - bw / 2}" y="${H - P.b - h}" width="${bw}" height="${h}" rx="2" fill="${o.barColor || '#C9DDB0'}"/>`; });
@@ -41,10 +42,10 @@
     const W = o.w || 520, H = o.h || 220, P = { l: 40, r: 8, t: 10, b: 26 };
     const series = o.series || [{ values: o.values, color: o.color || '#2D6CC0', name: o.name || '' }];
     const n = o.labels.length, totals = o.labels.map((_, i) => o.grouped ? Math.max(...series.map((s) => s.values[i])) : series.reduce((a, s) => a + s.values[i], 0));
-    const isInt = totals.every((t) => Number.isInteger(t)); const max = niceMax(Math.max(...totals) * 1.05, isInt), bw = ((W - P.l - P.r) / n) * (o.gap || 0.58);
+    const isInt = totals.every((t) => Number.isInteger(t)); const max = o.max || niceMax(Math.max(...totals) * 1.05, isInt), bw = ((W - P.l - P.r) / n) * (o.gap || 0.58);
     const x = (i) => P.l + ((i + 0.5) * (W - P.l - P.r)) / n, y = (v) => (H - P.t - P.b) * (v / max);
     let s = `<svg class="ch" viewBox="0 0 ${W} ${H}">`;
-    for (let k = 0; k <= 4; k++) { const v = (max * k) / 4, yy = H - P.b - y(v); s += `<line x1="${P.l}" x2="${W - P.r}" y1="${yy}" y2="${yy}" stroke="#EDF1F6"/><text x="${P.l - 7}" y="${yy + 4}" text-anchor="end">${o.prefix || ''}${fmtK(v)}${o.suffix || ''}</text>`; }
+    const K2 = divs(max); for (let k = 0; k <= K2; k++) { const v = (max * k) / K2, yy = H - P.b - y(v); s += `<line x1="${P.l}" x2="${W - P.r}" y1="${yy}" y2="${yy}" stroke="#EDF1F6"/><text x="${P.l - 7}" y="${yy + 4}" text-anchor="end">${o.prefix || ''}${fmtK(v)}${o.suffix || ''}</text>`; }
     o.labels.forEach((l, i) => {
       if (o.grouped) { const gw = bw / series.length;
         series.forEach((se, k) => { const h = y(se.values[i]); s += `<rect x="${x(i) - bw / 2 + k * gw}" y="${H - P.b - h}" width="${gw - 2}" height="${Math.max(h, 0)}" rx="2" fill="${se.color}" data-tip="${esc(l)} · ${esc(se.name)}: <b>${se.values[i].toLocaleString('en-GB')}</b>"/>`; });
